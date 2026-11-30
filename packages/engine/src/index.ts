@@ -55,4 +55,17 @@ export {
   type FloodRiskSeverity,
   type GaugeTelemetryReading,
 } from "./usgsStreamTelemetry";
+export {
+  mapHazardToClosureStatus,
+  styleTokensForClosure,
+  isValidLonLatPair,
+  isRoadSegmentGeoJSONFeature,
+  buildCrossingInundationFeature,
+  type RoadClosureStatus,
+  type InundationStyleTokens,
+  type RoadSegmentOverlayProperties,
+  type RoadSegmentGeoJSONFeature,
+  type InundationOverlayCollection,
+} from "./inundationOverlaySchema";
+
 
