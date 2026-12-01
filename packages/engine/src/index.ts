@@ -67,5 +67,14 @@ export {
   type RoadSegmentGeoJSONFeature,
   type InundationOverlayCollection,
 } from "./inundationOverlaySchema";
+export {
+  computeSegmentLengthMiles,
+  buildInundationOverlayCollection,
+  summarizeCorridorInundation,
+  findNearestPassableCrossings,
+  type CreekCorridorSummary,
+  type InundationNetworkSummary,
+  type PassableDetourCandidate,
+} from "./inundationCorridorEngine";
 
 
