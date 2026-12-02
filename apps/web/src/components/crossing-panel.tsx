@@ -5,6 +5,10 @@ import {
   STATUS_STYLES,
   type CrossingPrediction,
 } from "@flood/engine";
+import {
+  CorridorInundationSummary,
+  NearestDetoursCard,
+} from "@/components/corridor-inundation-summary";
 import { FloodThresholdGauge } from "@/components/flood-threshold-gauge";
 
 function clock(iso: string) {
@@ -33,7 +37,15 @@ export function CrossingPanel({
 }) {
   const selected = crossings.find((crossing) => crossing.id === selectedId) ?? null;
   if (selected) {
-    return <CrossingDetail crossing={selected} sources={sources} onBack={() => onSelect(null)} />;
+    return (
+      <CrossingDetail
+        crossing={selected}
+        allCrossings={crossings}
+        sources={sources}
+        onBack={() => onSelect(null)}
+        onSelectCrossing={onSelect}
+      />
+    );
   }
 
   const ordered = [...crossings].sort(compareBySeverity);
@@ -43,6 +55,7 @@ export function CrossingPanel({
         <h2 className="font-display text-lg font-semibold tracking-tight">Crossings</h2>
         <p className="text-sm text-muted">{ordered.length} low-water sites</p>
       </div>
+      <CorridorInundationSummary crossings={crossings} />
       <ul className="md:min-h-0 md:flex-1 md:overflow-y-auto">
         {ordered.map((crossing) => {
           const style = STATUS_STYLES[crossing.status];
@@ -81,12 +94,16 @@ export function CrossingPanel({
 
 function CrossingDetail({
   crossing,
+  allCrossings,
   sources,
   onBack,
+  onSelectCrossing,
 }: {
   crossing: CrossingPrediction;
+  allCrossings: readonly CrossingPrediction[];
   sources: string;
   onBack: () => void;
+  onSelectCrossing: (id: string) => void;
 }) {
   const style = STATUS_STYLES[crossing.status];
   const depth = formatDepth(crossing.depthFt);
@@ -110,6 +127,11 @@ function CrossingDetail({
       </div>
       <div className="space-y-4 px-4 py-4 text-sm leading-6">
         <FloodThresholdGauge crossing={crossing} />
+        <NearestDetoursCard
+          crossing={crossing}
+          allCrossings={allCrossings}
+          onSelect={onSelectCrossing}
+        />
         <p>{crossing.vehicleNote}</p>
         <dl className="grid grid-cols-2 gap-3">
           <div>
