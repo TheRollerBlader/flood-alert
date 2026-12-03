@@ -76,5 +76,11 @@ export {
   type InundationNetworkSummary,
   type PassableDetourCandidate,
 } from "./inundationCorridorEngine";
+export {
+  pollAndDispatchAlerts,
+  type PollDispatchOptions,
+  type QueuedWebPushNotification,
+  type LivePollDispatchResult,
+} from "./livePollDispatcher";
 
 
