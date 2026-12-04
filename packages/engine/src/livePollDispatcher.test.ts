@@ -142,4 +142,64 @@ describe("pollAndDispatchAlerts", () => {
     expect(degraded.gaugeReadings).toHaveLength(0);
     expect(degraded.warnings[0]).toContain("USGS gauge telemetry poll failed");
   });
+
+  it("dispatches again at exact cooldown boundary and supports customSegmentsById and pushBaseUrl", async () => {
+    clearDataCache();
+    const t0 = new Date("2026-12-03T15:00:00.000Z");
+    const cooldownMs = 30 * 60 * 1000;
+
+    const first = await pollAndDispatchAlerts({
+      mode: "demo",
+      now: t0,
+      subscriptions: SUBSCRIPTIONS,
+      pushBaseUrl: "https://flood.prosper.example",
+    });
+    expect(first.queuedNotifications.length).toBeGreaterThan(0);
+
+    const dedupMap: Record<string, number> = {};
+    for (const notif of first.queuedNotifications) {
+      dedupMap[notif.dedupKey] = t0.getTime();
+      expect(notif.payload.data.url).toContain("https://flood.prosper.example");
+    }
+
+    // At exactly t0 + cooldownMs (nowMs - previousSentMs === cooldownMs), alerts re-dispatch
+    const atBoundary = await pollAndDispatchAlerts({
+      mode: "demo",
+      now: new Date(t0.getTime() + cooldownMs),
+      subscriptions: SUBSCRIPTIONS,
+      lastDispatchedAtByKey: dedupMap,
+      cooldownMs,
+      customSegmentsById: {
+        [first.predictions[0].id]: [
+          [-96.81, 33.23],
+          [-96.80, 33.23],
+        ],
+      },
+    });
+    expect(atBoundary.queuedNotifications).toHaveLength(first.queuedNotifications.length);
+    const customFeature = atBoundary.overlayCollection.features.find(
+      (f) => f.properties.crossingId === first.predictions[0].id
+    );
+    expect(customFeature?.geometry.coordinates).toEqual([
+      [-96.81, 33.23],
+      [-96.80, 33.23],
+    ]);
+
+    // Non-Error rejection in USGS fetch still degrades gracefully with string warning
+    clearDataCache();
+    const nonErrorFetch = (async (input: Parameters<typeof fetch>[0]) => {
+      if (String(input).includes("waterservices.usgs.gov")) {
+        throw "raw-string-timeout";
+      }
+      return makeLiveFetch()(input);
+    }) as typeof fetch;
+
+    const nonErrorResult = await pollAndDispatchAlerts({
+      mode: "live",
+      now: t0,
+      fetchImpl: nonErrorFetch,
+    });
+    expect(nonErrorResult.gaugeReadings).toHaveLength(0);
+    expect(nonErrorResult.warnings[0]).toContain("raw-string-timeout");
+  });
 });
