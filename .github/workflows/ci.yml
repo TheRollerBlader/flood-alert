@@ -5,10 +5,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
-    name: Typecheck & Engine Verification
+    name: Typecheck, Lint & Engine Verification
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -20,5 +21,6 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
       - run: npm ci
+      - run: npm run typecheck -w @flood/engine
       - run: npm run typecheck
       - run: npm test

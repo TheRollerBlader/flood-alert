@@ -245,11 +245,16 @@ The Expo app calls `http://localhost:3000` unless `EXPO_PUBLIC_API_URL` is set. 
 ## Checks & Testing
 
 ```bash
-npm test
+npm run typecheck -w @flood/engine
 npm run typecheck
+npm test
 ```
 
-The engine tests cover the 0.1, 0.5, 1.0, and 2.0 ft boundaries, a dry baseflow, and a demo storm that returns every band.
+The `@flood/engine` Vitest suite covers:
+- Flood depth boundaries (`0.1`, `0.5`, `1.0`, and `2.0 ft`), dry baseflow, and demo storm bands.
+- Live USGS multi-parameter gauge telemetry (`00065`/`00060`) parsing, threshold ETA estimation, and stage gauge scale helpers (`FloodThresholdGauge`).
+- GeoJSON road inundation corridor overlays (`buildInundationOverlayCollection`, `summarizeCorridorInundation`, `findNearestPassableCrossings`) surfaced in `CorridorInundationSummary` and `NearestDetoursCard`.
+- Cooldown-deduplicated Web Push alert dispatch (`pollAndDispatchAlerts`).
 
 ---
 

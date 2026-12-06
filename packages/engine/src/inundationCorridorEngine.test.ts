@@ -8,22 +8,34 @@ import {
 import type { CrossingPrediction } from "./types";
 
 function makePrediction(overrides: Partial<CrossingPrediction>): CrossingPrediction {
+  const depthFt = overrides.depthFt ?? 0.0;
   return {
     id: "cx-1",
+    name: "Preston Rd Low Water Crossing",
     road: "Preston Rd",
     creek: "Rowlett Creek",
     city: "Frisco",
     latitude: 33.15,
     longitude: -96.8,
+    placeDetail: "Near Preston Rd",
+    lwxType: "LWC",
+    sourceObjectId: 100,
     gaugeId: "08057200",
     gaugeName: "Rowlett Creek nr Plano",
-    gaugeDistanceMiles: 2.1,
+    gaugeNote: "Live USGS",
+    depthFt,
+    depthInches: depthFt === null ? null : Math.round(depthFt * 120) / 10,
     status: "clear",
-    depthFt: 0.0,
-    confidence: "high",
-    predictedAt: "2026-12-01T15:00:00Z",
+    statusLabel: "Clear",
+    vehicleNote: "Passable",
+    dischargeCfs: 120,
+    dischargeAt: "2026-12-01T15:00:00Z",
+    rainfallInches: 0.0,
+    rainfallLabel: "0.00 in",
+    rainfallNote: null,
     updatedAt: "2026-12-01T15:00:00Z",
-    summary: "Clear crossing",
+    mode: "live",
+    disclaimer: "Advisory only",
     ...overrides,
   };
 }
