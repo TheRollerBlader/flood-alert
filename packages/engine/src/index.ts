@@ -82,5 +82,15 @@ export {
   type QueuedWebPushNotification,
   type LivePollDispatchResult,
 } from "./livePollDispatcher";
+export {
+  DEFAULT_POLL_SCHEDULE_CONFIG,
+  validatePollScheduleConfig,
+  buildPollRunSnapshot,
+  type WorkerExecutionMode,
+  type PollRunStatus,
+  type GaugePollScheduleConfig,
+  type AlertAuditEntry,
+  type PollRunSnapshot,
+} from "./pollWorkerSchema";
 
 
