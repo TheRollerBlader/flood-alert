@@ -92,5 +92,15 @@ export {
   type AlertAuditEntry,
   type PollRunSnapshot,
 } from "./pollWorkerSchema";
+export {
+  MIN_USGS_POLL_INTERVAL_MS,
+  MAX_ADAPTIVE_POLL_INTERVAL_MS,
+  computeAdaptivePollIntervalMs,
+  computeExponentialRetryDelayMs,
+  summarizePollRunHealth,
+  pruneExpiredCooldowns,
+  type AdaptiveCadenceOptions,
+  type PollWorkerHealthSummary,
+} from "./pollSchedulerMath";
 
 
