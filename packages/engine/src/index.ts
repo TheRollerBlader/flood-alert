@@ -102,5 +102,10 @@ export {
   type AdaptiveCadenceOptions,
   type PollWorkerHealthSummary,
 } from "./pollSchedulerMath";
+export {
+  buildPollHealthViewModel,
+  type PollRunBarItem,
+  type PollHealthViewModel,
+} from "./pollHealthViewModel";
 
 

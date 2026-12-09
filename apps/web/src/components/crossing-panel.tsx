@@ -10,6 +10,7 @@ import {
   NearestDetoursCard,
 } from "@/components/corridor-inundation-summary";
 import { FloodThresholdGauge } from "@/components/flood-threshold-gauge";
+import { WorkerHealthCard } from "@/components/worker-health-card";
 
 function clock(iso: string) {
   const date = new Date(iso);
@@ -56,6 +57,7 @@ export function CrossingPanel({
         <p className="text-sm text-muted">{ordered.length} low-water sites</p>
       </div>
       <CorridorInundationSummary crossings={crossings} />
+      <WorkerHealthCard crossings={crossings} />
       <ul className="md:min-h-0 md:flex-1 md:overflow-y-auto">
         {ordered.map((crossing) => {
           const style = STATUS_STYLES[crossing.status];
