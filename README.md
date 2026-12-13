@@ -254,7 +254,7 @@ The `@flood/engine` Vitest suite covers:
 - Flood depth boundaries (`0.1`, `0.5`, `1.0`, and `2.0 ft`), dry baseflow, and demo storm bands.
 - Live USGS multi-parameter gauge telemetry (`00065`/`00060`) parsing, threshold ETA estimation, and stage gauge scale helpers (`FloodThresholdGauge`).
 - GeoJSON road inundation corridor overlays (`buildInundationOverlayCollection`, `summarizeCorridorInundation`, `findNearestPassableCrossings`) surfaced in `CorridorInundationSummary` and `NearestDetoursCard`.
-- Cooldown-deduplicated Web Push alert dispatch (`pollAndDispatchAlerts`).
+- Cooldown-deduplicated Web Push alert dispatch (`pollAndDispatchAlerts`), poll schedule validation (`GaugePollScheduleConfig`, `PollRunSnapshot`), adaptive polling/backoff math (`computeAdaptivePollIntervalMs`, `computeExponentialRetryDelayMs`), and worker health telemetry (`buildPollHealthViewModel` rendered in `WorkerHealthCard`).
 
 ---
 
