@@ -117,5 +117,13 @@ export {
   type SubscriptionHealthRecord,
   type PushDeliveryBatchSummary,
 } from "./pushDeliveryReceiptSchema";
+export {
+  computePushRetryDelayMs,
+  reconcileSubscriptionHealth,
+  buildPushRetryQueue,
+  computeSubscriptionCohortMetrics,
+  type ScheduledPushRetry,
+  type SubscriptionCohortMetrics,
+} from "./pushSubscriptionHygieneEngine";
 
 
