@@ -42,10 +42,14 @@ export function Dashboard({
   const [dismissedId, setDismissedId] = useState<string | null>(null);
   const [loadNote, setLoadNote] = useState<string | null>(null);
 
-  useEffect(() => {
+  const [prevInitialMode, setPrevInitialMode] = useState(initialMode);
+  const [prevInitialCrossings, setPrevInitialCrossings] = useState(initialCrossings);
+  if (initialMode !== prevInitialMode || initialCrossings !== prevInitialCrossings) {
+    setPrevInitialMode(initialMode);
+    setPrevInitialCrossings(initialCrossings);
     setMode(initialMode);
     setCrossings(initialCrossings);
-  }, [initialMode, initialCrossings]);
+  }
 
   useEffect(() => {
     let cancelled = false;

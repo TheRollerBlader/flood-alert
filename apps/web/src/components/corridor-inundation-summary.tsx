@@ -26,14 +26,18 @@ export function CorridorInundationSummary({
     (c) => c.impassableCount > 0 || c.cautionCount > 0,
   );
 
-  let runningX = 0;
-  const barSegments = SEGMENT_COLORS.map((seg) => {
+  const barSegments = SEGMENT_COLORS.reduce<
+    Array<(typeof SEGMENT_COLORS)[number] & { count: number; xPct: number; widthPct: number }>
+  >((acc, seg) => {
     const count = summary.countsByClosure[seg.key];
     const widthPct = (count / total) * 100;
-    const xPct = runningX;
-    runningX += widthPct;
-    return { ...seg, count, xPct, widthPct };
-  }).filter((seg) => seg.count > 0);
+    const prev = acc[acc.length - 1];
+    const xPct = prev ? prev.xPct + prev.widthPct : 0;
+    if (count > 0) {
+      acc.push({ ...seg, count, xPct, widthPct });
+    }
+    return acc;
+  }, []);
 
   return (
     <section
