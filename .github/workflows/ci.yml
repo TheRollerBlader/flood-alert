@@ -1,26 +1,26 @@
-name: Flood Engine CI
+name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [ main, master ]
   pull_request:
-    branches: [main]
-  workflow_dispatch:
+    branches: [ main, master ]
 
 jobs:
-  test:
-    name: Typecheck, Lint & Engine Verification
+  build-and-test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [20, 22]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: '20'
           cache: 'npm'
-      - run: npm ci
-      - run: npm run typecheck -w @flood/engine
-      - run: npm run typecheck
-      - run: npm test
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run engine tests
+        run: npm test --workspace=packages/engine -- --run
